@@ -1571,7 +1571,7 @@ If the bridge crashes 3 times within 60 seconds after an update, systemd stops r
 
 The proxy updates via the existing GitOps pipeline:
 
-1. **CI builds a new container image** on push to `main` via the `telegram-claude-bridge-build` Argo WorkflowTemplate on the `iad-ci` cluster (declarative-config/k8s/iad-ci/argo-workflows/telegram-claude-bridge-workflowtemplate.yml). The workflow runs `go test`, builds proxy and dashboard images with kaniko, auto-bumps VERSION, and updates declarative-config manifests.
+1. **CI builds a new container image** on push to `main` via the `telegram-claude-bridge-build` Argo WorkflowTemplate on the `iad-ci` cluster (declarative-config/k8s/iad-ci/argo-workflows/telegram-claude-bridge-workflowtemplate.yml). *(2026-12-07: iad-ci is retired; this build is NEEDS-PORT to the ardenone-cluster Argo Workflows `ci` lane, tracked by `declarat-33d4f455`.)* The workflow runs `go test`, builds proxy and dashboard images with kaniko, auto-bumps VERSION, and updates declarative-config manifests.
 2. Image pushed to container registry
 3. Manifest in `declarative-config` references the new image tag (updated by CI workflow)
 4. ArgoCD syncs the updated manifest → rolling restart of the proxy pod

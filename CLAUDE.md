@@ -391,9 +391,20 @@ Version info injected via ldflags at build time.
 ## CI/CD
 
 GitHub Actions are disabled (`.github/workflows/ci.yml.disabled`). CI runs on
-**Argo Workflows in iad-ci** via the `telegram-claude-bridge-build`
-WorkflowTemplate (`declarative-config/k8s/iad-ci/argo-workflows/telegram-claude-bridge-workflowtemplate.yml`),
-triggered by pushes to `main`:
+**Argo Workflows on ardenone-cluster, namespace `ci`**: the shared
+`argo-ci-templates` library vendored under
+`declarative-config/k8s/ardenone-cluster/ci/`, one Sensor
+(`k8s/ardenone-cluster/argo-events/ci-generic-sensor.yml`), Forgejo push webhooks
+to `https://webhooks-ardenone-cluster.ardenone.com/ci-push`; read-only status via
+`kubectl --server=http://traefik-ardenone-cluster:8001 -n ci get workflows`.
+iad-ci is retired (unschedulable since 2026-11-30, hard stop 2026-12-08 17:00 CT).
+
+**This repo's build is NEEDS-PORT on ardenone-cluster, tracked by
+`declarat-33d4f455`.** Until a port lands, nothing builds on push (the old GitHub
+hook is already dead). The retired iad-ci `telegram-claude-bridge-build`
+WorkflowTemplate (`declarative-config/k8s/iad-ci/argo-workflows/telegram-claude-bridge-workflowtemplate.yml`)
+ran these steps on pushes to `main`; a port per
+`declarative-config/docs/spot-exit/ci-skeleton.md` must keep them:
 
 1. `resolve-version` — bumps `VERSION` (patch) and pushes, unless the last
    commit already touched it
